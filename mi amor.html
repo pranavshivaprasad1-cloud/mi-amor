@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Mi Amor ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: radial-gradient(circle at top, #1b1b1b, #000000);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.slide {
+    display: none;
+    padding: 80px 20px;
+    min-height: 100vh;
+}
+
+.active {
+    display: block;
+}
+
+button {
+    padding: 12px 26px;
+    margin-top: 30px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    background: linear-gradient(45deg,#ff4d6d,#ff1e4d);
+    color: white;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+h1 { font-size: 50px; }
+p { font-size: 22px; line-height: 1.8; }
+
+.gift-box {
+    display: inline-block;
+    margin: 30px;
+    cursor: pointer;
+    font-size: 60px;
+    transition: 0.3s;
+}
+
+.gift-box:hover {
+    transform: scale(1.2);
+}
+
+.hidden { display: none; }
+
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 22px;
+    animation: fall 6s linear infinite;
+    color: #ff4d6d;
+}
+
+@keyframes fall {
+    to { transform: translateY(100vh); }
+}
+
+.fade-in {
+    animation: fade 2s forwards;
+    opacity: 0;
+}
+
+@keyframes fade {
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Slide 1 -->
+<div class="slide active" id="slide1">
+    <h1 class="fade-in">Mi Amor ❤️</h1>
+    <p class="fade-in">This is not just a page... this is our little universe.</p>
+    <button onclick="nextSlide(1)">Enter</button>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide" id="slide2">
+    <p id="typing"></p>
+    <button onclick="nextSlide(2)">Keep Going</button>
+</div>
+
+<!-- Slide 3 Quotes -->
+<div class="slide" id="slide3">
+    <h1>Some Truths About Us</h1>
+    <p>“You didn’t fix me. You reminded me who I was.”</p>
+    <p>“Loving you feels like breathing without effort.”</p>
+    <p>“You are my peace in a world that moves too loud.”</p>
+    <button onclick="nextSlide(3)">Next</button>
+</div>
+
+<!-- Slide 4 Poem -->
+<div class="slide" id="slide4">
+    <h1>A Poem For You</h1>
+    <p>
+    In a world of noise, you became my quiet,<br>
+    In a room of doubt, you became my worth.<br>
+    You did not arrive with fireworks,<br>
+    You arrived like sunrise — steady and warm.<br><br>
+    If love is a risk, I choose it daily.<br>
+    If forever is real, I see it with you.
+    </p>
+    <button onclick="nextSlide(4)">Next</button>
+</div>
+
+<!-- Slide 5 Gifts -->
+<div class="slide" id="slide5">
+    <h1>Three Little Surprises 🎁</h1>
+
+    <div class="gift-box" onclick="revealGift(1)">🎁</div>
+    <div class="gift-box" onclick="revealGift(2)">🎁</div>
+    <div class="gift-box" onclick="revealGift(3)">🎁</div>
+
+    <div id="gift1" class="hidden">
+        <h2>📜 Marriage Certificate</h2>
+        <p>This certifies that Mi Amor owns my heart legally, emotionally, and permanently. Signed: Forever Yours.</p>
+    </div>
+
+    <div id="gift2" class="hidden">
+        <h2>💍 A Ring</h2>
+        <p>Not just a promise ring. A “I choose you every single day” ring.</p>
+    </div>
+
+    <div id="gift3" class="hidden">
+        <h2>💳 Lifetime Access Card</h2>
+        <p>You now have unlimited access to my time, loyalty, protection, and love. No expiry. No conditions.</p>
+    </div>
+
+    <button onclick="nextSlide(5)">Final Message</button>
+</div>
+
+<!-- Slide 6 Ending -->
+<div class="slide" id="slide6">
+    <h1>One Last Thing...</h1>
+    <p>
+    You filled the void in me.<br>
+    You made me feel worthy.<br>
+    You gave me a second chance at love — and at myself.<br><br>
+    And maybe I say this softly...<br>
+    I'm addicted to the way you make my world feel complete.
+    </p>
+</div>
+
+<!-- Music (starts after first click) -->
+<iframe id="music" width="0" height="0"
+src=""
+allow="autoplay">
+</iframe>
+
+<script>
+let slides = document.querySelectorAll(".slide");
+
+function nextSlide(n) {
+    slides[n-1].classList.remove("active");
+    slides[n].classList.add("active");
+
+    if(n === 1) startTyping();
+    if(n === 1) startMusic();
+}
+
+function revealGift(num) {
+    document.getElementById("gift"+num).classList.toggle("hidden");
+}
+
+function startTyping() {
+    let text = "You filled a void in me I never knew how to explain. You make me feel special. You make me feel worthy. You gave me a second chance to love — not just you, but myself.";
+    let i = 0;
+    let speed = 40;
+    function type() {
+        if (i < text.length) {
+            document.getElementById("typing").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type, speed);
+        }
+    }
+    type();
+}
+
+function startMusic() {
+    document.getElementById("music").src =
+    "https://www.youtube.com/embed/u-pTNGmCQGc?autoplay=1&loop=1&playlist=u-pTNGmCQGc";
+}
+
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => { heart.remove(); }, 6000);
+}, 500);
+</script>
+
+</body>
+</html>
